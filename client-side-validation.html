@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        .parent{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        label {
+            color: black;
+        }
+        body {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <form method="get" onsubmit="return validate()" action="redirect.html">
+        <div class="parent">
+            <label>USERNAME</label>
+            <input type="text" id="name" placeholder="Enter name" />
+            <br />
+            <label>PASSWORD</label>
+            <input type="password" id="password" placeholder="Enter your password" />
+            <br />
+            <label>EMAIL</label>
+            <input type="text" id="email" placeholder="Enter your email" />
+            <p id="alert"></p>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+    <script>
+        function validate(){
+            let name = document.getElementById("name").value;
+            let password = document.getElementById("password").value;
+            let email = document.getElementById("email").value;
+            let msg = document.getElementById("alert");
+            let nameb = true;
+            let passwordb = true;
+            let emailb = true;-
+            msg.innerHTML = "";
+            msg.style.color = "red";
+            if (name === "" || name === null) {
+                nameb = false;
+            }
+            if (password.length < 6) {
+                passwordb = false;
+            }
+            if (!email.includes("@") || !email.includes(".")) {
+                emailb = false;
+            }
+            if (!nameb && !passwordb && !emailb) {
+                msg.innerHTML = "Invalid username, password && email";
+                return false;
+            } else if (!nameb && !passwordb) {
+                msg.innerHTML = "Invalid username and password";
+                return false;
+            } else if(!nameb && !emailb) {
+                msg.innerHTML = "Invalid username and email";
+                return false;
+            } else if (!passwordb && !emailb) {
+                msg.innerHTML = "Invalid password and email";
+                return false;
+            } else if (!nameb) {
+                msg.innerHTML = "Invalid username";
+                return false;
+            } else if (!passwordb) {
+                msg.innerHTML = "Invalid password";
+                return false;
+            } else if (!emailb) {
+                msg.innerHTML = "Invalid email";
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Super Simple Disco</title>
+    <style>
+        body {
+            text-align: center;
+            padding: 60px;
+        }
+        .box {
+            width:200px;
+            margin: 100px auto;
+            padding: 20px;
+            color: white;
+        }
+    </style>
+    </head>
+<body>
+    <div class="box" id="box">
+        <h2>Super Simple Disco Time</h2>
+    </div>
+    <button onclick="changeColors()">changeColors</button>
+    <button onclick="starAuto()">Auto Change</button>
+    <button onclick="stopAuto()">Stop</button>
+    <script>
+        let autoInterval;
+        let colorIndex = 0;
+        const colors = [["red", "blue"],["blue", "green"],["green", "orange"],["orange", "purple"],["purple", "pink"]];
+        function changeColors(){
+            let pair = colors[colorIndex];
+            document.body.style.background = pair[0];
+            document.getElementById("box").style.background = pair[1];
+            colorIndex=colorIndex+1;
+            if (colorIndex >= colors.length) {
+                colorIndex = 0;
+            }
+        }
+        function starAuto() {
+            autoInterval = setInterval(changeColors, 500);
+        }
+        function stopAuto() {
+            clearInterval(autoInterval);
+        }
+        changeColors();
+    </script>
+</body>
+</html>
